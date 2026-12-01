@@ -1,0 +1,37 @@
+absolute vs relatieve positionering: vanaf parent element vs. vanaf linker bovenhoek
+
+
+je kan 999 elementen op elkaar plaatsen
+vo 3d te maken: elementen op elkaar plaatsen
+
+
+elementen worden van boven naar beneden opgebouwd (natural flow)
+
+div.absolute  ---> enkel opmaak waarbij parent div met kind met class absolute
+absolute: plaats het element t.o.v. ouder element die relatief/absoluut gepositioneerd is (position: absolute)
+
+80 naar beneden (top), staat helemaal rechts door right: 0px
+
+
+relatieve positionering: tov oorspronkelijke plaats
+
+blauwe rechthoek: 200 na beneden, 100 van links
+
+
+groen in blauw: positioneert vanaf linkerbovenhoek van blauw blok
+
+
+
+
+voor labo: fotos met tekst
+uitkomst: alles in kader, afbeeldingen volgens inhoud van titels
+tip: floatings gebruiken
+
+
+
+bij oef airbus
+#top heigt 200px text align: center background: url no-repeat backround-size: cover position:relative color:darkblue
+
+
+
+

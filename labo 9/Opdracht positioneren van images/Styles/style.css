@@ -1,0 +1,39 @@
+/*
+
+CODE WERKT NIET!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+*/
+
+
+body {
+    margin: 0;
+}
+/*altijd body margin 0!!!*/
+
+
+p {
+    line-height: 1.25;
+    margin: 0;
+}
+
+
+article img {
+    float: left;
+    margin: 0 10px 0 0;
+}
+
+article:nth-of-type(2n+1) img{
+    float: right;
+    margin: 0 0 0 10px;
+}
+
+article:nth-of-type(2n) img{
+    float: left;
+    margin: 0 10px 0 0;
+}
+
+article {
+    border: 1px solid #ddd;
+    padding: 10px;
+    min-height: 280px;
+    margin: 0 10px 10px;
+}

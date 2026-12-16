@@ -1,0 +1,130 @@
+nrml eerst grid, ma we doen eerst flexbox
+
+
+4 manieren om te layouten
+
+1. float
+2. bootstrap
+3. flexbox
+4. css grid (volgende week)
+
+
+flexbox: zien als een container
+kiezen hoe we ze positioneren: van achter naar voor, rij per rij, per kolom, marge tussen pakjes, tegen de rand,
+mogen ze kleiner worden?
+
+1-dimensioneel, wij tekenen assen (css grid = 2-dimensioneel)
+
+                                  CROSS
+                                    ^
+                                    |
+                                    |
+                                    |
+------------------------------------------------------------------------------> MAIN
+                                    |
+                                    |
+                                    |
+
+volgens cross/main (=kolom/rij) stapelen, als de pakjes er niet meer inpassen ga je naar een volgende rij
+
+gebruikt voor tiles/fotoalbums
+niet voor volledige site
+
+
+IN DEMO:
+een div is een blokelement, dus begint voor elk div element op nieuwe regel
+
+in .container:
+display: flex; zorgt ervoor dat elke div een inline element wordt, dus komen ze naast elkaar te staan
+flex-direction: row; is standaard, dus moet je niet typen (flex-direction: column; op kolom zetten)
+
+flex: 0 1 auto
+0 = grow: mogen de pakjes breder worden als container breed genoeg is (0 = false, 1 = true), stel op 1 (PROBEREN)
+1 = shrink: mogen de pakjes krimpen als container breed genoeg is (0/1 = false/true)
+auto:
+neemt eerste kind, kijkt hoe groot het is, hier 200px (width: 200px) en 2 keer padding van 15px, dus initieel 230px groot
+mag niet groeien, wel krimpen
+
+in .container:
+flex-wrap: wrap; zorgt ervoor dat elementen
+
+stappen:
+1.flexbox aanmaken
+2. manier van stapelen in container
+
+kopieer .box als .boxA en .boxB
+A: flex: 1 1 auto;
+B: flex: 5 1 auto; --> als er plaats is, zal B proportioneel 5 keer groter mogen worden dan box A
+kan ook: 1 4 auto; --> 4 keer meer krimpen
+
+
+
+nieuwe index2.html:
+display: flex; = aanmaken van flex-container
+PAGINA 86!!!
+vanbuiten kennen: CSS Flexbox pagina
+justify-content: volgens kolom
+flex-stort: achter elkaar, beginnen van voor <--> flex-end (beginnen van achter
+center: centreren, space-between: plek ertussen, space-around: beetje plek ertussen,
+space-evenly: eerlijk verdeeld
+
+align-content: vanaf boven naar beneden (volgens rij)
+
+leren: wat zijn de defaultwaarden: zie index2.html commentaar
+
+default: row, flex-start, align
+
+niet wrappen, dus als we venster kleiner maken zullen de elementen die niet meer op de pagina kunnen niet een
+rij naar onder geplaatst worden
+
+justify-content: flex-end; zal vanaf einde beginnen
+
+flex-flox: row wrap; is verkorte manier van flex-direction: row; + flex-wrap: wrap; tesamen
+
+hoogste element bepaalt flexlijn
+
+eerst kijkt hij naar hoogtste element: hoogte + padding + margin (2em (24px) + 2*20px + 2x10px = 84px hoog) voor flex-container > div
+dus komt eig maar tot 1 derde ofzo van blok die we eerst zien, oplossen: ??????
+
+stel we verkleinen venster tot 2 rows,
+
+bepaalt hoogste element, strechen als er nog plaats over is
+
+
+
+IN DIRECTORY: FLEX-LAYOUT index.html
+
+flex: nrml default 0 1 auto, maar we zetten flex: 100%
+vergelijk met in body: flex-wrap: wrap in commentaar of niet: we mogen op volgende rij stapelen of niet
+
+in .main:
+flex: 3; dus betekent 3 1 auto = 3 keer meer groeien, dus dit is 75% en de .sidebar is 25% (samen 100%)
+
+flex komt binnen van sidebar, je mag zo groot worden, dan komt main binnen en mag 3 keer groter worden
+dan komt footer: 100%, dus mag alles innemen, het is wrap dus mag sws op nieuwe regel
+
+bootstrap is hier volledig op gebaseerd (op flex)
+
+voorbeeld2.html
+alle kinderen krijgen flex eingeschap van parent mee
+
+voorbeeld3.html
+aan main toevoegen: display:flex; --> 2 kinderen flex-items maken
+
+eerst bekijkt hij #left: flex: 0 1 auto; --> auto berekent initiele startwaarde van deze doos = 75
+...
+
+
+alle layout via flexbox of css grid tegenwoordig, vroeger meer float
+
+vb. kattenoefening: allemaal in een div, maar div in flexblox zodat ze naast elkaar komen
+bij verkleinen komen ze onder elkaar (smartphonegrootte), dus werken met mediaquery: min-width 700px -->
+display: flex en flex-directon: column
+
+nav a {
+flex-grow: 1;
+}
+
+examen van vorig jaar komt op Toledo
+examen is niet op eigen laptop, op desktop
+eigen labos zijn mogelijk te bekijken + notities mee + cursus mee

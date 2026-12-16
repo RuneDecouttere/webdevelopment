@@ -1,0 +1,119 @@
+html {
+    background-color: #333;
+    font-family: helvetica;
+}
+
+* {
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+body {
+    font-size: 1em;
+    margin: 5px;
+    background-color: white;
+}
+
+
+h1 {
+    margin: 0px;
+    text-align: center;
+    color: white;
+}
+
+img {
+    padding: 0px;
+    width: 100%;
+    display: block;
+}
+
+
+header,
+footer {
+    background-color: #ddaa00;
+}
+
+footer {
+    border-top: 8px solid black;
+    color: white;
+    text-align: center;
+}
+
+nav {
+    background-color: #ccc;
+    padding: 5px 2px;
+    display: flex;
+    flex-direction: row;
+}
+
+nav a {
+    flex: 1;
+    margin: 0 5px;
+    text-align: center;
+    text-decoration: none;
+    color: #ddaa00;
+    background-color: white;
+    border: 1px solid #000000;
+}
+
+
+main {
+    background-color: grey;
+    display: flex;
+}
+
+main div{
+    margin: 5px;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+main div p {
+    flex-grow: 1;
+}
+
+
+main div a {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: grey;
+    border: 1px solid #333;
+}
+
+/*Opgave: Er bestaan twee versies. De eerste voor een maximale breedte van 700px en een tweede versie met
+een minimale breedte meer dan 700px.*/
+
+@media screen and (max-width: 700px) {
+    nav a {
+        font-size: 0.6em;
+    }
+
+    main {
+        flex-direction: column;
+    }
+
+    main div p {
+        font-size: 0.6em;
+    }
+
+    main div a {
+        font-size: 0.6em;
+    }
+}
+
+
+@media screen and (min-width: 701px){
+    nav a {
+        font-size: 1em;
+    }
+
+    main {
+        flex-direction: row;
+    }
+
+    main div {
+        flex: 1;
+    }
+}

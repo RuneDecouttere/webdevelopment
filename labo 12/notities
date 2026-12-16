@@ -1,0 +1,148 @@
+wrap --> onderaan verder opbouwen
+= ééndimensioneel, perfect voor vb. menusysteem:
+<ul>
+    <li>1</li>
+    <li>2</li>
+    <li>3</li>
+</ul>
+--> staat allemaal onder elkaar, oplossen vo naast elkaar te krijgen: display: flex;
+
+NU: CSS GRID --> volledige basisstructuur maken via 2dimensioneel systeem: makkelijk om op plaats te zetten via
+coördinaten
+eerst raster definiëren, dan zeggen in welke row en welke column we een element plaatsen
+
+Beginsituatie: uit codeshare
+nu: via link naar Bootstrap maken via Bootstrap:
+
+__________      ____________________        __________
+
+
+
+
+
+__________      ____________________        __________
+
+class="item-1 sm:col-6 md:col-3"
+--> sm: bij tablet-grootte, md bij laptop-grootte (Bootstrap 6)
+bootstrap 5:
+
+snel iets simpel programmeren --> Bootstrap gebruiken
+
+NU via FlexBox: eerst: section {    display: flex;    }
+ik wil niet dat hij blijft stapelen naar rechts
+
+stertke FlexBox: je kan makkelijk elementen een andere positie geven (lukt niet via Bootstrap)
+
+nrml: flex: 0 1 auto;
+in css: flex-basis: 100%; --> grootte bepaald bovenaan in section div { } --> breedte = 62~65px
+in flex-basis: auto wordt geschrapt, overruled door 100% dus alle elementen krijgen volledige 100%
+nu: combinatie maken van mediaquerries
+vroeger: desktop-first, ma nu smartphone first (meer gebruikt op de markt blijkbaar)
+
+
+onderaan: @media
+eerst vo tablet: als minimumbreedte 576, als er een conflict is, wint de laatste
+item 2,4,5,7,8,9 worden 50%
+andere worden 100%
+
+width = 50%
+padding = 2 keer 20px, dus we zitten al boven de 50%
+om alles mee te rekenen in breedte-berekening
+
+vanaf je de parent flex maakt, krijgen de kinderen als flex: 0 1 auto --> niet vergroten, wel krimpen, iedereen evenveel rechten
+--> order 9 naar -1 en 1 naar 1 kon vroeger enkel via JavaScript
+
+mediaquerry voor desktop: als je op laptop kijkt, komt 1 weer bovenaan te staan en 9 onderaan
+
+NU: Grid
+we tekenen een grid
+
+____________________________ 1
+|              |           |
+|              |           |
+|______________|___________| 2
+|       |                  |
+|       |                  |
+|_______|__________________| 3
+
+eerst bepalen hoeveel rijen en kolommen we gebruiken: cijfers (indexen) naast zetten
+in css: section {
+display: grid; --> aanmaken (alle kinderen zijn grid-items)
+grid-template-rows: 1fr; --> ??
+
+we willen:
+
+__________________________
+|            |           |
+|            |           |
+|____________|___________|
+|                        |
+|                        |
+|________________________|
+|            |           |
+|            |           |
+|____________|___________|
+
+1fr 2fr --> 2e wordt 2 keer groter
+
+in mediaquery: repeat(6, 1fr) --> 6 keer (er zijn 6 blokken), elk 1 fr
+
+.item-1{
+        grid-area: 6/1/7/3; /*begin rij/begin kol/ende rij/einde kol*/
+
+
+__________________________
+|            |           |
+|            |           |
+|____________|___________|
+|                        |
+|                        |
+|________________________|
+|            |           |
+|            |           |
+|____________|___________| 6
+|XXXXXXXXXXXXXXXXXXXXXXXX|
+|XXXXXXXXXXXXXXXXXXXXXXXX|
+|XXXXXXXXXXXXXXXXXXXXXXXX| 7
+
+
+.item-9 {
+        grid-area: 1/1/2/2;
+    }
+
+
+ 1            2
+ __________________________  1
+ |            |           |
+ |      9     |           |
+ |____________|___________|  2
+ |                        |
+ |                        |
+ |________________________|
+
+------------------------------------------------------------------------------------------------------------------------
+
+NU: in nieuwe html: grid-area.html
+
+in style blok:
+grid-template-areas: titels van blokken naast elkaar zetten, aantal = hoe lang de blok moet zijn
+
+
+onderaan: elk item een grid-area naam toekennen, gewoon aanpassen in grid-template-areas
+(vb.    menu footer footer... -->
+        footer footer footer ...)
+
+vb. in mediaquery een nieuwe grid-template schrijven, aangepast aan schermgrootte
+
+
+
+VOOR HET EXAMEN:
+CURSUS KOMT ONLINE, TE BEKIJKEN (OOK LABO'S)
+1 A4 BLAD MET EIGEN NOTITIES, NAAM OP BEIDE KANTEN
+10 MULTIPLE CHOICE VRAGEN
+KLAAR --> BEGINNEN AAN PRAKTIJKEXAMEN
+EERST VOLLEDIG EXAMEN LEZEN > GROTE DELEN PROGRAMMEREN, WACHTEN MET DETAILS (vb. kleuren/copy-right teken)!!!
+TEKENING MAKEN MET NOTITIES
+ALLES WAT JE DOET WORDT OPGENOMEN (OP DESKTOPS)
+ENKEL TOLEDO TOEGANKELIJK
+
